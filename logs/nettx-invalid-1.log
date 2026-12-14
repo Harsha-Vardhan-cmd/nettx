@@ -1,0 +1,7 @@
+[   0.1s] === transaction 'invalid', order R2 -> R4 -> R1 -> R3 ===
+[   0.1s] PREPARE: staging the change on every router
+[   0.2s]   R2: staged OK (6 diff lines)
+[   0.3s]   R4: PREPARE FAILED -> Candidate config failed validation: JSON-RPC error -1: Schema '/interface' has no local leaf with the name 'sp
+[   0.4s] RESULT: ABORTED in prepare, no router was changed
+[   0.4s] --- nettx invalid finished ---
+[   0.4s] healed: R1-R4 unpaused, no iptables drop rules

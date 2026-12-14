@@ -1,0 +1,23 @@
+[   0.1s] === transaction 'good', order R2 -> R4 -> R1 -> R3 ===
+[   0.1s] PREPARE: staging the change on every router
+[   0.2s]   R2: staged OK (6 diff lines)
+[   0.3s]   R4: staged OK (6 diff lines)
+[   0.4s]   R1: staged OK (7 diff lines)
+[   0.5s]   R3: staged OK (7 diff lines)
+[   0.5s] COMMIT: 120s revert timer, network check after each step
+[   1.1s]   R2: committed (unconfirmed)
+[   9.8s]   step check after R2: OK
+[  10.5s]   R4: committed (unconfirmed)
+[  19.0s]   step check after R4: OK
+[  19.3s]   R1: committed (unconfirmed)
+[  28.1s]   step check after R1: OK
+[  28.1s] !!! FAILURE INJECTED: kill R3 (before its commit)
+[  43.3s]   R3: COMMIT FAILED -> Socket error during eAPI connection: _ssl.c:975: The handshake operation timed out
+[  43.3s] ROLLBACK (commit failed on R3) on R1, R4, R2
+[  43.8s]   R1: rolled back
+[  44.3s]   R4: rolled back
+[  44.8s]   R2: rolled back
+[  59.8s]   R3: unreachable, staged change left for cleanup
+[  59.8s] RESULT: ROLLED BACK
+[  59.8s] --- nettx kill finished ---
+[   0.7s] healed: R1-R4 unpaused, no iptables drop rules, aborted stale sessions R3:napalm_380468

@@ -1,0 +1,31 @@
+---
+# the plain Ansible way (like HW6 deploy.yml): every router on its own, no prepare,
+# no network check, no rollback. Usage: ansible-playbook push-change.yml -e change=good
+- name: "PLAY 1 - PUSH THE CHANGE TO THE SR LINUX ROUTERS"
+  hosts: srlinux
+  gather_facts: no
+  vars:
+    data: "{{ (lookup('ansible.builtin.file', '../changes/' ~ change ~ '.yaml') | from_yaml)[inventory_hostname] | from_json }}"
+  tasks:
+    - name: "PUSH THE CHANGE"
+      nokia.srlinux.config:
+        update: "{{ data.updates | default(omit) }}"
+        delete: "{{ data.deletes | default(omit) }}"
+        save_when: changed
+
+- name: "PLAY 2 - PUSH THE CHANGE TO THE ARISTA ROUTERS"
+  hosts: eos
+  gather_facts: no
+  tasks:
+    - name: "WRITE THIS ROUTER'S LINES TO A FILE"
+      ansible.builtin.copy:
+        content: "{{ (lookup('ansible.builtin.file', '../changes/' ~ change ~ '.yaml') | from_yaml)[inventory_hostname] }}"
+        dest: "tmp/{{ inventory_hostname }}.cfg"
+      delegate_to: localhost
+      vars:
+        ansible_become: false
+
+    - name: "PUSH THE CHANGE"
+      arista.eos.eos_config:
+        src: "tmp/{{ inventory_hostname }}.cfg"
+        save_when: modified

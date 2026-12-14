@@ -1,0 +1,41 @@
+# vendor groups: platform, credentials and connection options
+eos:
+  platform: eos
+  username: admin
+  password: admin
+  connection_options:
+    netmiko:
+      extras: {device_type: arista_eos}
+    napalm:
+      extras: {timeout: 15, optional_args: {transport: https}}
+
+srlinux:
+  platform: srlinux
+  username: admin
+  password: "NokiaSrl1!"
+  connection_options:
+    netmiko:
+      extras: {device_type: nokia_srl}
+    napalm:
+      extras: {timeout: 15, optional_args: {skip_verify: true}}
+
+# role groups
+routers:
+  data:
+    role: router
+
+switches:
+  data:
+    role: switch
+
+# edge routers (the routers that connect to a site switch)
+edge: {}
+
+# lab hosts, used to measure traffic loss during a change
+hosts:
+  platform: linux
+  username: admin
+  password: multit00l
+  connection_options:
+    netmiko:
+      extras: {device_type: linux}

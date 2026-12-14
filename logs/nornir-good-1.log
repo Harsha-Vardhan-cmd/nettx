@@ -1,0 +1,8 @@
+[   0.1s] === plain Nornir push 'good' (no prepare, no verify, no rollback) ===
+[   0.7s]   R2: committed
+[   1.3s]   R4: committed
+[   1.5s]   R1: committed
+[   1.7s]   R3: committed
+[   1.7s] RESULT: done, failures are left as they are
+[   1.7s] --- nornir good finished ---
+[   0.4s] healed: R1-R4 unpaused, no iptables drop rules

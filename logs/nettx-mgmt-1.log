@@ -1,0 +1,23 @@
+[   0.1s] === transaction 'good', order R2 -> R4 -> R1 -> R3 ===
+[   0.1s] PREPARE: staging the change on every router
+[   0.2s]   R2: staged OK (6 diff lines)
+[   0.3s]   R4: staged OK (6 diff lines)
+[   0.3s]   R1: staged OK (7 diff lines)
+[   0.4s]   R3: staged OK (7 diff lines)
+[   0.4s] COMMIT: 120s revert timer, network check after each step
+[   1.0s]   R2: committed (unconfirmed)
+[   9.8s]   step check after R2: OK
+[  10.3s]   R4: committed (unconfirmed)
+[  19.0s]   step check after R4: OK
+[  19.2s]   R1: committed (unconfirmed)
+[  27.6s]   step check after R1: OK
+[  27.6s] !!! FAILURE INJECTED: mgmt R3 (before its commit)
+[  57.7s]   R3: COMMIT FAILED -> Socket error during eAPI connection: timed out
+[  57.7s] ROLLBACK (commit failed on R3) on R1, R4, R2
+[  58.1s]   R1: rolled back
+[  58.7s]   R4: rolled back
+[  59.2s]   R2: rolled back
+[  89.2s]   R3: unreachable, staged change left for cleanup
+[  89.2s] RESULT: ROLLED BACK
+[  89.2s] --- nettx mgmt finished ---
+[   0.7s] healed: R1-R4 unpaused, no iptables drop rules, aborted stale sessions R3:napalm_450102

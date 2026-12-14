@@ -1,0 +1,10 @@
+hostname {{ host.name }}
+lldp run
+vlan 10
+   name USERS
+{% for name, intf in host.interfaces.items() %}
+interface Ethernet{{ name | replace('eth', '') }}
+   switchport mode access
+   switchport access vlan {{ intf.vlan }}
+   no shutdown
+{% endfor %}

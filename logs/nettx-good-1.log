@@ -1,0 +1,24 @@
+[   0.1s] === transaction 'good', order R2 -> R4 -> R1 -> R3 ===
+[   0.1s] PREPARE: staging the change on every router
+[   0.2s]   R2: staged OK (6 diff lines)
+[   0.3s]   R4: staged OK (6 diff lines)
+[   0.4s]   R1: staged OK (7 diff lines)
+[   0.5s]   R3: staged OK (7 diff lines)
+[   0.5s] COMMIT: 120s revert timer, network check after each step
+[   1.0s]   R2: committed (unconfirmed)
+[   9.7s]   step check after R2: OK
+[  10.3s]   R4: committed (unconfirmed)
+[  18.8s]   step check after R4: OK
+[  19.1s]   R1: committed (unconfirmed)
+[  27.7s]   step check after R1: OK
+[  27.9s]   R3: committed (unconfirmed)
+[  36.4s]   step check after R3: OK
+[  36.4s] VERIFY: waiting 15s, then OSPF on all routers + 12 policy pings
+[  57.8s] VERIFY passed, CONFIRM on every router
+[  58.3s]   R2: confirmed
+[  58.7s]   R4: confirmed
+[  58.8s]   R1: confirmed
+[  58.8s]   R3: confirmed
+[  58.8s] RESULT: COMMITTED on all routers
+[  58.8s] --- nettx good finished ---
+[   0.5s] healed: R1-R4 unpaused, no iptables drop rules

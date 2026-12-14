@@ -1,0 +1,43 @@
+[   0.1s] === Ansible playbook push 'invalid' ===
+
+PLAY [PLAY 1 - PUSH THE CHANGE TO THE SR LINUX ROUTERS] ************************
+
+TASK [PUSH THE CHANGE] *********************************************************
+[ERROR]: Task failed: Module failed: Schema '/interface' has no local leaf with the name 'speed-typo'. Options are [name, description, admin-state, mtu, loopback-mode, vlan-tagging, tpid]: Parse error on line 1: {"description": "tx-demo", "speed-typo": "fast"}
+Input(context):
+'{"description": "tx-demo", "speed-typo": "fast"}'
+Origin: /home/harshav/projects/enpm818f-final/nettx/ansible/push-change.yml:10:7
+
+ 8     data: "{{ (lookup('ansible.builtin.file', '../changes/' ~ change ~ '.yaml') | from_yaml)[inventory_hostname] |...
+ 9   tasks:
+10     - name: "PUSH THE CHANGE"
+         ^ column 7
+
+fatal: [R4]: FAILED! => {"changed": false, "id": "2026-12-10 12:27:37:537681", "method": "diff", "msg": "Schema '/interface' has no local leaf with the name 'speed-typo'. Options are [name, description, admin-state, mtu, loopback-mode, vlan-tagging, tpid]: Parse error on line 1: {\"description\": \"tx-demo\", \"speed-typo\": \"fast\"}\nInput(context):\n'{\"description\": \"tx-demo\", \"speed-typo\": \"fast\"}'"}
+changed: [R2]
+
+PLAY [PLAY 2 - PUSH THE CHANGE TO THE ARISTA ROUTERS] **************************
+
+TASK [WRITE THIS ROUTER'S LINES TO A FILE] *************************************
+ok: [R1 -> localhost]
+ok: [R3 -> localhost]
+
+TASK [PUSH THE CHANGE] *********************************************************
+changed: [R3]
+changed: [R1]
+
+PLAY RECAP *********************************************************************
+R1                         : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+R2                         : ok=1    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+R3                         : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+R4                         : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+
+[   4.4s] --- ansible invalid finished ---
+[WARNING]: ansible-pylibssh not installed, falling back to paramiko
+[WARNING]: To ensure idempotency and correct diff the input configuration lines should be similar to how they appear if present in the running configuration on device including the indentation
+[WARNING]: Task result `warnings` was <class 'str'> instead of <class 'list'>.
+[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+[DEPRECATION WARNING]: The paramiko connection plugin is deprecated. This feature will be removed from ansible-core version 2.21.
+[DEPRECATION WARNING]: Direct access to the `environment` attribute is deprecated. This feature will be removed from ansible-core version 2.23. Consider using `copy_with_new_env` or passing `overrides` to `template`.
+[DEPRECATION WARNING]: Passing `warnings` to `exit_json` or `fail_json` is deprecated. This feature will be removed from ansible-core version 2.23. Use `AnsibleModule.warn` instead.
+[   0.4s] healed: R1-R4 unpaused, no iptables drop rules

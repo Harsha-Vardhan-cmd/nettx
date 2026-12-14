@@ -1,0 +1,8 @@
+[   0.1s] === plain Nornir push 'invalid' (no prepare, no verify, no rollback) ===
+[   0.7s]   R2: committed
+[   0.7s]   R4: FAILED -> Candidate config failed validation: JSON-RPC error -1: Schema '/interface' has no local leaf with the name 'sp
+[   0.9s]   R1: committed
+[   1.1s]   R3: committed
+[   1.1s] RESULT: done, failures are left as they are
+[   1.1s] --- nornir invalid finished ---
+[   0.4s] healed: R1-R4 unpaused, no iptables drop rules

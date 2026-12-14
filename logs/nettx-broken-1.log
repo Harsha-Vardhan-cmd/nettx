@@ -1,0 +1,23 @@
+[   0.1s] === transaction 'broken', order R2 -> R4 -> R1 -> R3 ===
+[   0.1s] PREPARE: staging the change on every router
+[   0.2s]   R2: staged OK (6 diff lines)
+[   0.3s]   R4: staged OK (6 diff lines)
+[   0.4s]   R1: staged OK (7 diff lines)
+[   0.4s]   R3: staged OK (7 diff lines)
+[   0.4s] COMMIT: 120s revert timer, network check after each step
+[   1.0s]   R2: committed (unconfirmed)
+[   9.8s]   step check after R2: OK
+[  10.4s]   R4: committed (unconfirmed)
+[  18.9s]   step check after R4: OK
+[  19.3s]   R1: committed (unconfirmed)
+[  28.1s]   step check after R1: OK
+[  28.4s]   R3: committed (unconfirmed)
+[  36.9s]   step check after R3: R3 has 1/2 OSPF neighbors
+[  36.9s] ROLLBACK (network broke after R3) on R3, R1, R4, R2
+[  37.2s]   R3: rolled back
+[  37.5s]   R1: rolled back
+[  38.0s]   R4: rolled back
+[  38.5s]   R2: rolled back
+[  38.5s] RESULT: ROLLED BACK
+[  38.5s] --- nettx broken finished ---
+[   0.5s] healed: R1-R4 unpaused, no iptables drop rules

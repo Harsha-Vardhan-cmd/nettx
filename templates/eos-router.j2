@@ -1,0 +1,29 @@
+hostname {{ host.name }}
+ip routing
+lldp run
+{% for name, intf in host.interfaces.items() %}
+interface Ethernet{{ name | replace('eth', '') }}
+   no switchport
+   ip address {{ intf.ip }}
+{% if intf.vlan is not defined %}
+   ip ospf network point-to-point
+{% endif %}
+   no shutdown
+{% endfor %}
+router ospf 1
+   router-id {{ host.router_id }}
+{% for name, intf in host.interfaces.items() %}
+{% if intf.vlan is defined %}
+   passive-interface Ethernet{{ name | replace('eth', '') }}
+{% endif %}
+   network {{ intf.ip | network }} area {{ host.ospf_area }}
+{% endfor %}
+{% if host.acl is defined %}
+no ip access-list {{ host.acl.name }}
+ip access-list {{ host.acl.name }}
+{% for rule in host.acl.rules %}
+   {{ rule }}
+{% endfor %}
+interface {{ host.acl.interface | replace('eth', 'Ethernet') }}
+   ip access-group {{ host.acl.name }} in
+{% endif %}

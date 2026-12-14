@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+ansible/.vault-pass
+clab-*/
+.clab*

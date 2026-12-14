@@ -1,0 +1,99 @@
+R1:
+  hostname: clab-nettx-R1
+  groups: [eos, routers, edge]
+  data:
+    role: router
+    router_id: 1.1.1.1
+    ospf_area: 0.0.0.0
+    interfaces:
+      eth1: {ip: 10.0.11.1/24, vlan: 10}
+      eth2: {ip: 10.0.12.1/30}
+      eth3: {ip: 10.0.14.1/30}
+    acl:
+      name: BLOCK-SITE1-SITE3
+      interface: eth1
+      rules:
+        - "10 deny ip host 10.0.11.11 host 10.0.33.32"
+        - "20 deny ip host 10.0.11.12 host 10.0.33.31"
+        - "30 permit ip any any"
+
+R2:
+  hostname: clab-nettx-R2
+  groups: [srlinux, routers]
+  data:
+    role: router
+    router_id: 2.2.2.2
+    ospf_area: 0.0.0.0
+    interfaces:
+      eth2: {ip: 10.0.23.1/30}
+      eth3: {ip: 10.0.12.2/30}
+
+R3:
+  hostname: clab-nettx-R3
+  groups: [eos, routers, edge]
+  data:
+    role: router
+    router_id: 3.3.3.3
+    ospf_area: 0.0.0.0
+    interfaces:
+      eth1: {ip: 10.0.33.1/24, vlan: 10}
+      eth2: {ip: 10.0.23.2/30}
+      eth3: {ip: 10.0.34.2/30}
+    acl:
+      name: BLOCK-SITE3-SITE1
+      interface: eth1
+      rules:
+        - "10 deny ip host 10.0.33.32 host 10.0.11.11"
+        - "20 deny ip host 10.0.33.31 host 10.0.11.12"
+        - "30 permit ip any any"
+
+R4:
+  hostname: clab-nettx-R4
+  groups: [srlinux, routers]
+  data:
+    role: router
+    router_id: 4.4.4.4
+    ospf_area: 0.0.0.0
+    interfaces:
+      eth2: {ip: 10.0.34.1/30}
+      eth3: {ip: 10.0.14.2/30}
+
+SW1:
+  hostname: clab-nettx-SW1
+  groups: [eos, switches]
+  data:
+    role: switch
+    interfaces:
+      eth1: {vlan: 10}
+      eth2: {vlan: 10}
+      eth3: {vlan: 10}
+
+SW3:
+  hostname: clab-nettx-SW3
+  groups: [eos, switches]
+  data:
+    role: switch
+    interfaces:
+      eth10: {vlan: 10}
+      eth2: {vlan: 10}
+      eth3: {vlan: 10}
+
+h1a:
+  hostname: clab-nettx-h1a
+  groups: [hosts]
+  data: {ip: 10.0.11.11}
+
+h1b:
+  hostname: clab-nettx-h1b
+  groups: [hosts]
+  data: {ip: 10.0.11.12}
+
+h3a:
+  hostname: clab-nettx-h3a
+  groups: [hosts]
+  data: {ip: 10.0.33.31}
+
+h3b:
+  hostname: clab-nettx-h3b
+  groups: [hosts]
+  data: {ip: 10.0.33.32}

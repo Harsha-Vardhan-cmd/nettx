@@ -1,0 +1,50 @@
+
+##### nettx-good-1
+  half=False state=new outage=0.0s recovered=0.0 rollout=59.0s
+
+##### nornir-good-1
+  half=False state=new outage=0.0s recovered=0.0 rollout=1.8s
+
+##### ansible-good-1
+  half=False state=new outage=0.0s recovered=0.0 rollout=4.7s
+
+##### nettx-invalid-1
+  half=False state=old outage=0.0s recovered=0.0 rollout=0.5s
+
+##### nornir-invalid-1
+  half=True state=half (R1,R2,R3) outage=0.0s recovered=NO rollout=1.3s
+
+##### ansible-invalid-1
+  half=True state=half (R1,R2,R3) outage=0.0s recovered=NO rollout=4.6s
+
+##### nettx-broken-1
+  half=False state=old outage=4.8s recovered=11.7 rollout=38.7s
+
+##### nornir-broken-1
+  half=False state=new outage=4.8s recovered=NO rollout=1.8s
+
+##### ansible-broken-1
+  half=False state=new outage=4.8s recovered=NO rollout=4.9s
+
+##### nettx-kill-1
+  half=False state=old outage=46.6s recovered=11.5 rollout=75.1s
+
+##### nornir-kill-1
+  half=True state=half (R1,R2,R4) outage=0.0s recovered=NO rollout=31.7s
+
+##### ansible-kill-1
+  half=True state=half (R1,R2,R4) outage=0.0s recovered=NO rollout=12.0s
+
+##### nettx-mgmt-1
+  half=False state=old outage=0.0s recovered=0.0 rollout=119.5s
+
+##### nornir-mgmt-1
+  half=True state=half (R1,R2,R4) outage=0.0s recovered=NO rollout=61.9s
+
+##### ansible-mgmt-1
+  half=True state=half (R1,R2,R4) outage=0.0s recovered=NO rollout=11.9s
+
+##### nettx-crash-1
+  half=False state=new outage=0.0s recovered=0.0 rollout=36.4s
+
+done, see results.csv

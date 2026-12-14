@@ -1,0 +1,9 @@
+[   0.1s] === plain Nornir push 'good' (no prepare, no verify, no rollback) ===
+[   0.7s]   R2: committed
+[   1.2s]   R4: committed
+[   1.5s]   R1: committed
+[   1.5s] !!! FAILURE INJECTED: kill R3 (before its commit)
+[  16.5s]   R3: FAILED -> Socket error during eAPI connection: _ssl.c:975: The handshake operation timed out
+[  31.5s] RESULT: done, failures are left as they are
+[  31.5s] --- nornir kill finished ---
+[   0.6s] healed: R1-R4 unpaused, no iptables drop rules
